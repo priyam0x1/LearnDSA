@@ -12,6 +12,15 @@ public:
         data = val;
         next = nullptr;
     }
+
+    ~Node()
+    {
+        if (next != nullptr)
+        {
+            delete next;
+            next = nullptr;
+        }
+    }
 };
 
 class List
@@ -24,6 +33,15 @@ public:
     {
         head = nullptr;
         tail = nullptr;
+    }
+
+    ~List()
+    {
+        if (head != nullptr)
+        {
+            delete head;
+            head = NULL;
+        }
     }
 
     void push_front(int val)
@@ -64,6 +82,25 @@ public:
         }
         cout << "NULL";
     }
+
+    void insert(int val, int pos)
+    {
+        Node *newNode = new Node(val);
+
+        Node *temp = head;
+        for (int i = 0; i < pos - 1; i++)
+        {
+            if (temp == nullptr)
+            {
+                cout << "Position Not Valid \n";
+                return;
+            }
+            temp = temp->next;
+        }
+
+        newNode->next = temp->next;
+        temp->next = newNode;
+    }
 };
 
 int main()
@@ -73,6 +110,9 @@ int main()
     ll.push_front(2);
     ll.push_front(1);
     ll.push_back(4);
+    ll.push_back(5);
+    ll.push_back(6);
+    ll.insert(100, 2);
     ll.printList();
     return 0;
 }
