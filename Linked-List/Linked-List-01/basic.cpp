@@ -101,6 +101,32 @@ public:
         newNode->next = temp->next;
         temp->next = newNode;
     }
+
+    void pop_front()
+    {
+        if (head == NULL)
+        {
+            cout << "LL is empty";
+            return;
+        }
+        Node *temp = head;
+        head = head->next;
+        temp->next = nullptr;
+        delete temp;
+    }
+
+    void pop_back()
+    {
+        Node *temp = head;
+        while (temp->next->next != nullptr)
+        {
+            temp = temp->next;
+        }
+
+        temp->next = nullptr;
+        delete tail;
+        tail = temp;
+    }
 };
 
 int main()
@@ -112,7 +138,8 @@ int main()
     ll.push_back(4);
     ll.push_back(5);
     ll.push_back(6);
-    ll.insert(100, 2);
+    ll.pop_front();
+    ll.pop_back();
     ll.printList();
     return 0;
 }
