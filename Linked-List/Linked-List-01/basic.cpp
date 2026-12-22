@@ -127,6 +127,24 @@ public:
         delete tail;
         tail = temp;
     }
+
+    int searchItr(int key)
+    {
+        Node *temp = head;
+        int idx = 0;
+        while (temp != nullptr)
+        {
+            if (temp->data == key)
+            {
+                return idx;
+            }
+
+            temp = temp->next;
+            idx++;
+        }
+
+        return -1;
+    }
 };
 
 int main()
@@ -135,11 +153,7 @@ int main()
     ll.push_front(3);
     ll.push_front(2);
     ll.push_front(1);
-    ll.push_back(4);
-    ll.push_back(5);
-    ll.push_back(6);
-    ll.pop_front();
-    ll.pop_back();
     ll.printList();
+    cout << "\nKey is in index : " << ll.searchItr(3);
     return 0;
 }
